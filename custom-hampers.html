@@ -14,39 +14,149 @@
         <p>Pilih kategori hampers sesuai kebutuhanmu</p>
     </header>
 
-    <main class="produk-list">
+    <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="semua">Semua</button>
+        <button class="filter-btn" data-filter="makanan">Makanan</button>
+        <button class="filter-btn" data-filter="kue">Kue</button>
+        <button class="filter-btn" data-filter="buah">Buah-buahan</button>
+        <button class="filter-btn" data-filter="lebaran">Lebaran</button>
+    </div>
 
-        <div class="produk-card">
-            <img src="https://via.placeholder.com/300x200" alt="Hampers Makanan">
-            <h2>Hampers Makanan</h2>
-            <p>Beragam camilan dan makanan ringan pilihan.</p>
+    <main class="produk-list" id="produkList">
+
+        <!-- Kategori: Makanan -->
+        <div class="produk-card" data-kategori="makanan">
+            <img src="https://via.placeholder.com/300x200?text=Foto+Produk" alt="Snack Box Nusantara">
+            <h2>Snack Box Nusantara</h2>
+            <p>Camilan tradisional pilihan dalam satu kotak.</p>
+            <p class="harga">Rp 120.000</p>
+        </div>
+        <div class="produk-card" data-kategori="makanan">
+            <img src="https://via.placeholder.com/300x200?text=Foto+Produk" alt="Hampers Kopi & Camilan">
+            <h2>Hampers Kopi & Camilan</h2>
+            <p>Kopi premium dipadukan dengan camilan gurih.</p>
+            <p class="harga">Rp 150.000</p>
+        </div>
+        <div class="produk-card" data-kategori="makanan">
+            <img src="https://via.placeholder.com/300x200?text=Foto+Produk" alt="Paket Cokelat Mewah">
+            <h2>Paket Cokelat Mewah</h2>
+            <p>Cokelat impor pilihan dengan kemasan elegan.</p>
+            <p class="harga">Rp 180.000</p>
+        </div>
+        <div class="produk-card" data-kategori="makanan">
+            <img src="https://via.placeholder.com/300x200?text=Foto+Produk" alt="Hampers Mie Instan Premium">
+            <h2>Hampers Mie Instan Premium</h2>
+            <p>Kumpulan mie instan kekinian dalam satu paket.</p>
+            <p class="harga">Rp 100.000</p>
         </div>
 
-        <div class="produk-card">
-            <img src="https://via.placeholder.com/300x200" alt="Hampers Kue">
-            <h2>Hampers Kue</h2>
-            <p>Kue kering dan basah, cocok untuk berbagai acara.</p>
+        <!-- Kategori: Kue -->
+        <div class="produk-card" data-kategori="kue">
+            <img src="https://via.placeholder.com/300x200?text=Foto+Produk" alt="Kue Kering Klasik">
+            <h2>Kue Kering Klasik</h2>
+            <p>Nastar, kastengel, dan putri salju dalam satu toples.</p>
+            <p class="harga">Rp 130.000</p>
+        </div>
+        <div class="produk-card" data-kategori="kue">
+            <img src="https://via.placeholder.com/300x200?text=Foto+Produk" alt="Brownies Box Premium">
+            <h2>Brownies Box Premium</h2>
+            <p>Brownies lembut dengan topping cokelat berkualitas.</p>
+            <p class="harga">Rp 140.000</p>
+        </div>
+        <div class="produk-card" data-kategori="kue">
+            <img src="https://via.placeholder.com/300x200?text=Foto+Produk" alt="Cookies Jar Set">
+            <h2>Cookies Jar Set</h2>
+            <p>Aneka cookies dalam toples kaca eksklusif.</p>
+            <p class="harga">Rp 110.000</p>
+        </div>
+        <div class="produk-card" data-kategori="kue">
+            <img src="https://via.placeholder.com/300x200?text=Foto+Produk" alt="Kue Tradisional Nusantara">
+            <h2>Kue Tradisional Nusantara</h2>
+            <p>Kue basah khas daerah, disajikan segar.</p>
+            <p class="harga">Rp 125.000</p>
         </div>
 
-        <div class="produk-card">
-            <img src="https://via.placeholder.com/300x200" alt="Hampers Buah-buahan">
-            <h2>Hampers Buah-buahan</h2>
-            <p>Buah segar pilihan, dikemas elegan.</p>
+        <!-- Kategori: Buah-buahan -->
+        <div class="produk-card" data-kategori="buah">
+            <img src="https://via.placeholder.com/300x200?text=Foto+Produk" alt="Fruit Box Segar">
+            <h2>Fruit Box Segar</h2>
+            <p>Buah lokal pilihan, dikemas rapi dan segar.</p>
+            <p class="harga">Rp 160.000</p>
+        </div>
+        <div class="produk-card" data-kategori="buah">
+            <img src="https://via.placeholder.com/300x200?text=Foto+Produk" alt="Hampers Buah Import">
+            <h2>Hampers Buah Import</h2>
+            <p>Kombinasi buah impor kualitas premium.</p>
+            <p class="harga">Rp 250.000</p>
+        </div>
+        <div class="produk-card" data-kategori="buah">
+            <img src="https://via.placeholder.com/300x200?text=Foto+Produk" alt="Fruit Basket Elegan">
+            <h2>Fruit Basket Elegan</h2>
+            <p>Keranjang buah dengan tampilan mewah.</p>
+            <p class="harga">Rp 220.000</p>
+        </div>
+        <div class="produk-card" data-kategori="buah">
+            <img src="https://via.placeholder.com/300x200?text=Foto+Produk" alt="Mini Fruit Box">
+            <h2>Mini Fruit Box</h2>
+            <p>Pilihan hemat untuk hadiah buah segar.</p>
+            <p class="harga">Rp 95.000</p>
         </div>
 
-        <div class="produk-card">
-            <img src="https://via.placeholder.com/300x200" alt="Hampers Lebaran">
-            <h2>Hampers Lebaran</h2>
-            <p>Paket spesial untuk momen Lebaran.</p>
+        <!-- Kategori: Lebaran -->
+        <div class="produk-card" data-kategori="lebaran">
+            <img src="https://via.placeholder.com/300x200?text=Foto+Produk" alt="Hampers Lebaran Deluxe">
+            <h2>Hampers Lebaran Deluxe</h2>
+            <p>Kombinasi kue kering, cokelat, dan teh pilihan.</p>
+            <p class="harga">Rp 250.000</p>
+        </div>
+        <div class="produk-card" data-kategori="lebaran">
+            <img src="https://via.placeholder.com/300x200?text=Foto+Produk" alt="Parcel Lebaran Klasik">
+            <h2>Parcel Lebaran Klasik</h2>
+            <p>Parcel tradisional lengkap untuk momen spesial.</p>
+            <p class="harga">Rp 200.000</p>
+        </div>
+        <div class="produk-card" data-kategori="lebaran">
+            <img src="https://via.placeholder.com/300x200?text=Foto+Produk" alt="Hampers Lebaran Syawal">
+            <h2>Hampers Lebaran Syawal</h2>
+            <p>Paket eksklusif dengan sentuhan hijau-emas Lebaran.</p>
+            <p class="harga">Rp 280.000</p>
+        </div>
+        <div class="produk-card" data-kategori="lebaran">
+            <img src="https://via.placeholder.com/300x200?text=Foto+Produk" alt="Mini Hampers Lebaran">
+            <h2>Mini Hampers Lebaran</h2>
+            <p>Pilihan hemat untuk hantaran Lebaran ke banyak orang.</p>
+            <p class="harga">Rp 90.000</p>
         </div>
 
     </main>
 
     <footer class="kontak-admin">
         <h3>Hubungi Admin Kami</h3>
-        <a href="https://wa.me/6289503698835" target="_blank" class="tombol-wa">Admin 1 - WhatsApp</a>
-        <a href="https://wa.me/628118450095" target="_blank" class="tombol-wa">Admin 2 - WhatsApp</a>
+        <a href="https://wa.me/6281234567890" target="_blank" class="tombol-wa">Admin 1 - WhatsApp</a>
+        <a href="https://wa.me/6289876543210" target="_blank" class="tombol-wa">Admin 2 - WhatsApp</a>
     </footer>
+
+    <script>
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const produkCards = document.querySelectorAll('.produk-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                const filter = button.getAttribute('data-filter');
+
+                produkCards.forEach(card => {
+                    if (filter === 'semua' || card.getAttribute('data-kategori') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
 
 </body>
 </html>

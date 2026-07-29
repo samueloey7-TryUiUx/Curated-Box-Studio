@@ -14,21 +14,28 @@
         <p>Karya hampers dari brand-brand rekanan kami</p>
     </header>
 
-    <main class="produk-list">
+    <section class="carousel-container">
+        <button class="carousel-btn prev" id="prevBtn">&#10094;</button>
 
-        <div class="produk-card">
-            <img src="https://via.placeholder.com/300x200" alt="Brand A">
-            <h2>Brand A</h2>
-            <p>Spesialis hampers minimalis dan modern.</p>
+        <div class="carousel-track-wrapper">
+            <div class="carousel-track" id="carouselTrack">
+                <div class="produk-card carousel-slide"><img src="https://via.placeholder.com/300x200?text=Brand+A" alt="Brand A"><h2>Brand A</h2><p>Spesialis hampers minimalis dan modern.</p></div>
+                <div class="produk-card carousel-slide"><img src="https://via.placeholder.com/300x200?text=Brand+B" alt="Brand B"><h2>Brand B</h2><p>Hampers dengan sentuhan tradisional khas nusantara.</p></div>
+                <div class="produk-card carousel-slide"><img src="https://via.placeholder.com/300x200?text=Brand+C" alt="Brand C"><h2>Brand C</h2><p>Fokus pada hampers buah dan makanan sehat.</p></div>
+                <div class="produk-card carousel-slide"><img src="https://via.placeholder.com/300x200?text=Brand+D" alt="Brand D"><h2>Brand D</h2><p>Ahli dalam hampers kue kering premium.</p></div>
+                <div class="produk-card carousel-slide"><img src="https://via.placeholder.com/300x200?text=Brand+E" alt="Brand E"><h2>Brand E</h2><p>Hampers corporate dengan desain elegan.</p></div>
+                <div class="produk-card carousel-slide"><img src="https://via.placeholder.com/300x200?text=Brand+F" alt="Brand F"><h2>Brand F</h2><p>Spesialis parcel Lebaran dan hari raya.</p></div>
+                <div class="produk-card carousel-slide"><img src="https://via.placeholder.com/300x200?text=Brand+G" alt="Brand G"><h2>Brand G</h2><p>Hampers custom dengan tema personal.</p></div>
+                <div class="produk-card carousel-slide"><img src="https://via.placeholder.com/300x200?text=Brand+H" alt="Brand H"><h2>Brand H</h2><p>Kombinasi cokelat dan snack import.</p></div>
+                <div class="produk-card carousel-slide"><img src="https://via.placeholder.com/300x200?text=Brand+I" alt="Brand I"><h2>Brand I</h2><p>Hampers ramah lingkungan, kemasan daur ulang.</p></div>
+                <div class="produk-card carousel-slide"><img src="https://via.placeholder.com/300x200?text=Brand+J" alt="Brand J"><h2>Brand J</h2><p>Hampers eksklusif dengan sentuhan luxury.</p></div>
+            </div>
         </div>
 
-        <div class="produk-card">
-            <img src="https://via.placeholder.com/300x200" alt="Brand B">
-            <h2>Brand B</h2>
-            <p>Hampers dengan sentuhan tradisional khas nusantara.</p>
-        </div>
+        <button class="carousel-btn next" id="nextBtn">&#10095;</button>
+    </section>
 
-    </main>
+    <div class="carousel-dots" id="carouselDots"></div>
 
     <section class="form-chat">
         <h3>Tertarik? Isi data kamu dulu ya</h3>
@@ -41,6 +48,54 @@
     </section>
 
     <script src="script.js"></script>
+    <script>
+        const track = document.getElementById('carouselTrack');
+        const slides = document.querySelectorAll('.carousel-slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const dotsContainer = document.getElementById('carouselDots');
+        let currentIndex = 0;
+
+        // Bikin titik indikator otomatis sesuai jumlah brand
+        slides.forEach((_, i) => {
+            const dot = document.createElement('span');
+            dot.classList.add('dot');
+            if (i === 0) dot.classList.add('active');
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsContainer.appendChild(dot);
+        });
+        const dots = document.querySelectorAll('.dot');
+
+        function updateCarousel() {
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+            dots.forEach((dot, i) => dot.classList.toggle('active', i === currentIndex));
+        }
+
+        function goToSlide(index) {
+            currentIndex = index;
+            updateCarousel();
+        }
+
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % slides.length;
+            updateCarousel();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+            updateCarousel();
+        });
+
+        // Dukungan geser pakai jari (swipe) di HP
+        let startX = 0;
+        track.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; });
+        track.addEventListener('touchend', (e) => {
+            const endX = e.changedTouches[0].clientX;
+            const diff = startX - endX;
+            if (diff > 50) { nextBtn.click(); }
+            else if (diff < -50) { prevBtn.click(); }
+        });
+    </script>
 
 </body>
 </html>
