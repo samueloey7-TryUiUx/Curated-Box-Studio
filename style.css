@@ -1,0 +1,74 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background-color: #faf6f0;
+    color: #2c2c2c;
+}
+
+.home-header {
+    text-align: center;
+    padding: 50px 20px 30px;
+}
+
+.home-header h1 {
+    font-size: 2.5rem;
+    color: #7a4a2f;
+}
+
+.home-header p {
+    margin-top: 10px;
+    font-size: 1.1rem;
+    color: #555;
+}
+
+.pilihan-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.pilihan-card {
+    flex: 1;
+    min-width: 280px;
+    max-width: 450px;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 16px;
+    padding: 30px;
+    transition: transform 0.2s ease;
+}
+
+.pilihan-card:hover {
+    transform: scale(1.03);
+}
+
+.pilihan-card.kiri {
+    background-color: #e8c4a0;
+    color: #4a2c17;
+}
+
+.pilihan-card.kanan {
+    background-color: #d4a574;
+    color: #3a2214;
+}
+
+.pilihan-card h2 {
+    font-size: 1.8rem;
+    margin-bottom: 12px;
+}
+
+.pilihan-card p {
+    font-size: 1rem;
+}
